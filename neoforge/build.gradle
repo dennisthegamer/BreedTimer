@@ -53,7 +53,15 @@ neoForge {
 }
 
 dependencies {
-	implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}-neoforge"
+	if (project.yacl_loader_neoforge == 'neoforge') {
+		implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}-neoforge"
+	} else {
+		// Stand-in until YACL ships a NeoForge build for this MC version: API only,
+		// nothing transitive, nothing at runtime. See yacl_loader_neoforge.
+		compileOnly("dev.isxander:yet-another-config-lib:${project.yacl_version}-${project.yacl_loader_neoforge}") {
+			transitive = false
+		}
+	}
 
 	// HudLib (mavenLocal, jar-in-jar via NeoForge JarJar)
 	implementation "de.dennisthegamer:hudlib-core:${project.hudlib_version}"

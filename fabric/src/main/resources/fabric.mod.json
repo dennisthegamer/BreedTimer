@@ -18,9 +18,9 @@
   },
   "mixins": ["breedtimer.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=0.20.0",
     "fabric-api": "*",
-    "minecraft": "~26.3-",
+    "minecraft": "~26.4-",
     "java": ">=25",
     "hudlib": ">=1.2",
     "hudlibcore": ">=1.2"

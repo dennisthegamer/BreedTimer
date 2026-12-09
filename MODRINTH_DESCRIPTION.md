@@ -42,7 +42,7 @@ This lightweight client-side mod for Fabric and NeoForge displays floating timer
 
 ### Dolphins and Sulfur Cubes
 - **Dolphin growth timers** — Baby dolphins get the same growth countdown as any other young animal; adults get no label, since dolphins do not breed. Not on `mc1.21-1.21.1`
-- **Sulfur cube growth timers** *(mc26.2 only)* — Tracked the same way as any other baby-growing mob
+- **Sulfur cube growth timers** *(26.2+)* — Tracked the same way as any other baby-growing mob
 - **Exact age from a bucket** — Bucketing a baby axolotl, tadpole or sulfur cube shows its exact remaining growth time as a tooltip on the bucket, carried into the label when released. Not on `mc1.21.2-1.21.5`
 
 ### Smart Rendering
@@ -131,23 +131,26 @@ Configure everything in-game via ModMenu — every option shows a description on
 
 ## Requirements
 
-BreedTimer 1.6.1 is available for Minecraft 1.21 through 26.2, across six version-matched builds:
+There is a separate download for every Minecraft version – pick the file that matches your game version and mod loader.
 
-| | `mc26.2` | `mc26.1` | `mc1.21.11` | `mc1.21.6-1.21.8` | `mc1.21.2-1.21.5` | `mc1.21-1.21.1` |
-|---|---|---|---|---|---|---|
-| Minecraft | 26.2 | 26.1–26.1.2 | 1.21.9–1.21.11 | 1.21.6–1.21.8 | 1.21.2–1.21.5 | 1.21–1.21.1 |
-| Java | 25+ | 25+ | 21+ | 21+ | 21+ | 21+ |
+| Minecraft | Fabric | NeoForge | Java |
+|---|:---:|:---:|:---:|
+| 26.4 | ✅ | ✅¹ | 25+ |
+| 26.3 | ✅ | ✅ | 25+ |
+| 26.2 | ✅ | ✅ | 25+ |
+| 26.1 – 26.1.2 | ✅ | 26.1.2 only | 25+ |
+| 1.21.9 – 1.21.11 | ✅ | ✅ | 21+ |
+| 1.21.6 – 1.21.8 | ✅ | ✅ | 21+ |
+| 1.21 – 1.21.5 | ✅ | ✅ | 21+ |
 
-Some features are version-gated: age lock (Golden Dandelion) is `mc26.1`/`mc26.2` only; nautilus is
-`mc26.1`/`mc26.2` only (the entity class does not exist on Minecraft 1.21.9/1.21.10, which the
-`mc1.21.11` branch's single jar also covers); camel husk is `mc26.1`, `mc26.2` and `mc1.21.11`;
-sulfur cube is `mc26.2` only; dolphin is not on `mc1.21-1.21.1`; bucket ages are not on
-`mc1.21.2-1.21.5`; dried ghast and happy ghast are 1.21.6 and up. See the GitHub repository's
-`docs/PORTING.md` for the full table.
+¹ Requires NeoForge 26.4.0.0-beta or newer.
 
-- **Mod Loader**: Fabric (0.19.2+, requires Fabric API) or NeoForge
-- **YACL**: Optional (for in-game config screen)
-- **ModMenu** (Fabric only): Optional (for in-game config screen)
+- **Fabric API** – required on Fabric
+- **YACL** (YetAnotherConfigLib) – optional, adds the in-game config screen
+- **Mod Menu** – optional, Fabric only: opens the config screen from the mod list
+- **Server** – client-side only, not needed on the server
+
+Some features depend on the Minecraft version, because the mob or mechanic only exists from that version on: age lock (Golden Dandelion) needs 26.1+, sulfur cube 26.2+, nautilus and camel husk 1.21.11+, dried ghast and happy ghast 1.21.6+. Dolphins are not supported on 1.21–1.21.1, bucket ages not on 1.21.2–1.21.5.
 
 ## Perfect For
 

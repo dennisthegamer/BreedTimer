@@ -9,7 +9,10 @@ version = "${version}"
 displayName = "BreedTimer"
 displayURL = "https://modrinth.com/mod/breedtimer"
 description = '''Shows floating timers above breedable animals indicating when they can breed again.'''
+# logoFile for NeoForge 26.1-26.2; iconFile (26.3+) silences the deprecation warning,
+# which on 26.4.0.0-beta opens a warning screen that crashes during narration.
 logoFile = "assets/breedtimer/icon.png"
+iconFile = "assets/breedtimer/icon.png"
 authors = "Dennis_thegamer"
 
 [[mixins]]
@@ -18,14 +21,14 @@ config = "breedtimer.mixins.json"
 [[dependencies.breedtimer]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.breedtimer]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4.0.0-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 

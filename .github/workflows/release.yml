@@ -1,12 +1,12 @@
 # Automatically create GitHub releases with build artifacts
-# for every push to the mc26.3 branch
+# for every push to the mc26.4 branch
 
 name: Release
 
 on:
   push:
     branches:
-      - mc26.3
+      - mc26.4
 
 jobs:
   build:
@@ -48,7 +48,7 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
 
-      - name: Setup JDK 21
+      - name: Setup JDK 25
         uses: actions/setup-java@v4
         with:
           java-version: '25'
@@ -149,8 +149,37 @@ jobs:
 
           **Installation:** Download the JAR for your mod loader and place it in your mods folder. On Fabric, Fabric API is required.
 
-          For detailed installation instructions, see the [README](https://github.com/dennisthegamer/BreedTimer/blob/mc26.1/README.md).
+          For detailed installation instructions, see the [README](https://github.com/dennisthegamer/BreedTimer/blob/${{ github.ref_name }}/README.md).
           RELEASE_BODY
+
+      - name: Verify release artifacts
+        # Ohne diese Pruefung legt der Job ein LEERES Release an: die
+        # Release-Action uebergeht fehlende Dateien stillschweigend und meldet
+        # trotzdem Erfolg (so blieben ISL 1.5.0/1.5.1 ohne Jars).
+        env:
+          EXPECTED: |
+            fabric/build/libs/breedtimer-fabric-${{ needs.build.outputs.mod_version }}+mc${{ needs.build.outputs.minecraft_range }}.jar
+            neoforge/build/libs/breedtimer-neoforge-${{ needs.build.outputs.mod_version }}+mc${{ needs.build.outputs.minecraft_range_neoforge }}.jar
+        run: |
+          set -eu
+          missing=0
+          while IFS= read -r f; do
+            # bewusst als if, nicht als &&-Liste -- die loest unter bash -e aus
+            if [ -z "$f" ]; then
+              continue
+            fi
+            if [ ! -f "$f" ]; then
+              echo "::error::Release-Artefakt fehlt: $f"
+              missing=1
+            fi
+          done <<< "$EXPECTED"
+          if [ "$missing" -ne 0 ]; then
+            echo "Tatsaechlich vorhanden:"
+            find fabric/build/libs neoforge/build/libs -name "*.jar" 2>/dev/null | sed "s/^/  /" || true
+            exit 1
+          fi
+          echo "Alle Release-Artefakte vorhanden:"
+          printf '%s\n' "$EXPECTED" | sed '/^$/d; s/^/  /'
 
       - name: Create Release
         uses: andelf/nightly-release@main

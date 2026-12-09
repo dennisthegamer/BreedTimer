@@ -43,21 +43,26 @@ A Minecraft mod for Fabric and NeoForge that displays floating timers above bree
 
 ## Compatibility
 
-| | `mc26.2` | `mc26.1` | `mc1.21.11` | `mc1.21.6-1.21.8` | `mc1.21.2-1.21.5` | `mc1.21-1.21.1` |
-|---|---|---|---|---|---|---|
-| Minecraft | 26.2 | 26.1–26.1.2 | 1.21.9–1.21.11 | 1.21.6–1.21.8 | 1.21.2–1.21.5 | 1.21–1.21.1 |
+There is a separate download for every Minecraft version – pick the file that matches your game version and mod loader.
 
-See `docs/PORTING.md` for the full per-branch feature-availability table. Notably: the age lock
-(Golden Dandelion) is `mc26.1`/`mc26.2` only; nautilus is `mc26.1`/`mc26.2` only (the entity class
-does not exist on Minecraft 1.21.9/1.21.10, which the `mc1.21.11` branch's single jar also covers);
-camel husk is `mc26.1`, `mc26.2` and `mc1.21.11`; sulfur cube is `mc26.2` only; dolphin is not on
-`mc1.21-1.21.1`; bucket ages are not on `mc1.21.2-1.21.5`; dried ghast and happy ghast are 1.21.6 and
-up.
+| Minecraft | Fabric | NeoForge | Java |
+|---|:---:|:---:|:---:|
+| 26.4 | ✅ | ✅¹ | 25+ |
+| 26.3 | ✅ | ✅ | 25+ |
+| 26.2 | ✅ | ✅ | 25+ |
+| 26.1 – 26.1.2 | ✅ | 26.1.2 only | 25+ |
+| 1.21.9 – 1.21.11 | ✅ | ✅ | 21+ |
+| 1.21.6 – 1.21.8 | ✅ | ✅ | 21+ |
+| 1.21 – 1.21.5 | ✅ | ✅ | 21+ |
 
-- **Mod Loader**: Fabric (0.19.2+, requires Fabric API) or NeoForge
-- **Java**: 25+ on `mc26.1`/`mc26.2`, 21+ on the four 1.21.x branches
-- **YACL**: Optional (for config screen)
-- **ModMenu** (Fabric only): Optional (for config screen)
+¹ Requires NeoForge 26.4.0.0-beta or newer.
+
+- **Fabric API** – required on Fabric
+- **YACL** (YetAnotherConfigLib) – optional, adds the in-game config screen
+- **Mod Menu** – optional, Fabric only: opens the config screen from the mod list
+- **Server** – client-side only, not needed on the server
+
+Some features depend on the Minecraft version, because the mob or mechanic only exists from that version on: age lock (Golden Dandelion) needs 26.1+, sulfur cube 26.2+, nautilus and camel husk 1.21.11+, dried ghast and happy ghast 1.21.6+. Dolphins are not supported on 1.21–1.21.1, bucket ages not on 1.21.2–1.21.5.
 
 ## Download
 
